@@ -1,0 +1,19 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/competitor_mention_tally'
+
+if ARGV.empty? || ARGV.include?('-h') || ARGV.include?('--help')
+  warn "usage: competitor-mention-tally deals.csv --competitors \"Alpha|Alpha Cloud,Beta,Gamma\"\n" \
+       "CSV columns: deal_id, notes. Commas separate competitors, | separates aliases of one. More: https://www.onegtmlab.dev/glossary/competitive-intelligence"
+  exit 2
+end
+
+begin
+  path, text = CompetitorMentionTally.parse_args(ARGV)
+  competitors = CompetitorMentionTally.parse_competitors(text)
+  deals = CompetitorMentionTally.from_csv(File.read(path))
+  print CompetitorMentionTally.render(CompetitorMentionTally.tally(deals, competitors))
+rescue ArgumentError, Errno::ENOENT, Errno::EISDIR, CSV::MalformedCSVError => e
+  abort "error: #{e.message}"
+end

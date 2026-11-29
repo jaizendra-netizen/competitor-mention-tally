@@ -1,0 +1,10 @@
+{
+  "name": "competitor-mention-tally",
+  "description": "Ruby CLI and library: counts how often named competitors appear in deal notes: deals mentioning each, total mentions and deals that name two or more.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

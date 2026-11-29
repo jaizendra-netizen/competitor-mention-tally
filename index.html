@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>competitor-mention-tally | OneGTMLab</title>
+<meta name="description" content="Ruby CLI and library: counts how often named competitors appear in deal notes: deals mentioning each, total mentions and deals that name two or more.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>competitor-mention-tally</h1>
+<p>Ruby command line tool and library. Give it a CSV of deal notes and a list of competitors and it counts how many deals name each competitor, how many times each is mentioned, how many deals name at least one competitor and how many name two or more.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/competitive-intelligence">competitive intelligence</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">gem install competitor-mention-tally
+</code></pre>
+<h2>Use</h2>
+<p>CSV columns: deal_id, notes. Pass the competitors with --competitors: commas separate competitors, a | separates aliases of one competitor, and the first alias is the display name (Alpha|Alpha Cloud,Beta,Gamma is three competitors). Matching is case-insensitive and whole word, so a note that says Betamax does not count as Beta. A competitor's longer aliases are tried first, so Alpha Cloud counts as one mention of Alpha, not two. Each competitor is counted on its own, so a note can count for several competitors. Rows that share a deal_id are one deal. Output is sorted by deals, most first, then by name; shares are a percentage of all deals. A missing file, a missing column or no competitors stops the run with an error and a non-zero exit code.</p>
+<pre class="notranslate"><code class="notranslate">$ ruby bin/competitor-mention-tally sample.csv --competitors "Alpha|Alpha Cloud,Beta,Gamma"
+deals: 8
+deals naming at least one competitor: 5 (62.5%)
+deals naming two or more competitors: 2 (25.0%)
+
+competitor deals   share  mentions
+Alpha          3   37.5%         4
+Beta           3   37.5%         4
+Gamma          2   25.0%         2
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">ruby test/run.rb
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/competitor-mention-tally">github.com/jaizendra-netizen/competitor-mention-tally</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
